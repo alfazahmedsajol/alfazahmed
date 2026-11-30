@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Award, FlaskConical, Cpu, Network, Server, User } from "lucide-react";
+import { ArrowRight, Award, Brain, Cable, FlaskConical, Cpu, Network, Router, Server, User, Workflow } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ProjectCard, TagChip } from "@/components/site/cards";
@@ -7,7 +7,7 @@ import { NetworkBackdrop } from "@/components/site/network-backdrop";
 import { Reveal } from "@/components/site/reveal";
 import { Container, DemoNotice, SectionHeading } from "@/components/site/section";
 import { useQuery } from "@tanstack/react-query";
-import { aboutQuery, projectsQuery, settingsQuery, toImageUrl } from "@/lib/cms";
+import { aboutQuery, projectsQuery, servicesQuery, settingsQuery, toImageUrl } from "@/lib/cms";
 import { useState } from "react";
 import { site, techBadges } from "@/data/site";
 import { defaultAbout } from "@/data/about";
@@ -40,6 +40,9 @@ function Home() {
   const pillarIcons = { network: Network, server: Server, cpu: Cpu, award: Award };
   const { data: proj } = useQuery(projectsQuery);
   const featuredProjects = (proj?.projects ?? []).filter((p) => p.featured).slice(0, 3);
+  const { data: allServices } = useQuery(servicesQuery);
+  const homeServices = (allServices ?? []).slice(0, 4);
+  const serviceIcons: Record<string, typeof Router> = { router: Router, network: Network, fiber: Cable, server: Server, workflow: Workflow, brain: Brain };
   return (
     <>
       {/* Hero */}
@@ -78,7 +81,7 @@ function Home() {
               </ul>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button asChild size="lg">
-                  <Link to="/projects">View My Projects</Link>
+                  <Link to="/services">Explore My Services</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
                   <Link to="/contact">Contact Me</Link>
@@ -99,30 +102,34 @@ function Home() {
         </Container>
       </section>
 
-      {/* About preview */}
+      {/* Services */}
       <section className="border-b border-border py-16 sm:py-20">
         <Container>
-          {homePhotos.length ? <div className="mb-10"><AboutPhotoGrid photos={homePhotos} /></div> : null}
-          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <SectionHeading
-              eyebrow="About"
-              title={about.homeTitle}
-              description={about.homeDescription}
-            />
-            <Reveal delay={100} className="grid gap-4 sm:grid-cols-2">
-              {about.pillars.map((p) => ({ ...p, icon: pillarIcons[p.icon] ?? Network })).map((item) => (
-                <div key={item.title} className="panel p-5">
-                  <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
-                  <h3 className="mt-3 text-sm font-semibold text-foreground">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                </div>
-              ))}
-            </Reveal>
+          <SectionHeading
+            eyebrow="Services"
+            title="What I can build for you"
+            description="Network design, configuration and automation for ISPs, offices and growing infrastructure."
+          />
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {homeServices.map((s, i) => {
+              const Icon = serviceIcons[s.icon ?? ""] ?? Network;
+              return (
+                <Reveal key={s.id} delay={i * 70}>
+                  <Link to="/services" hash={s.slug ?? s.id} className="panel panel-hover flex h-full flex-col p-6">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-border bg-background/60 text-primary">
+                      <Icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-4 text-base font-semibold text-foreground">{s.title}</h3>
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-muted-foreground">{s.description}</p>
+                  </Link>
+                </Reveal>
+              );
+            })}
           </div>
           <Reveal className="mt-10">
             <Button asChild variant="outline">
-              <Link to="/about">
-                Read More <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+              <Link to="/services">
+                View all services <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
           </Reveal>
@@ -175,6 +182,36 @@ function Home() {
               </div>
               <span className="inline-flex items-center text-sm font-medium text-primary">Explore the lab <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
             </Link>
+          </Reveal>
+        </Container>
+      </section>
+
+      {/* About preview */}
+      <section className="border-b border-border py-16 sm:py-20">
+        <Container>
+          {homePhotos.length ? <div className="mb-10"><AboutPhotoGrid photos={homePhotos} /></div> : null}
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <SectionHeading
+              eyebrow="About"
+              title={about.homeTitle}
+              description={about.homeDescription}
+            />
+            <Reveal delay={100} className="grid gap-4 sm:grid-cols-2">
+              {about.pillars.map((p) => ({ ...p, icon: pillarIcons[p.icon] ?? Network })).map((item) => (
+                <div key={item.title} className="panel p-5">
+                  <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                  <h3 className="mt-3 text-sm font-semibold text-foreground">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+          <Reveal className="mt-10">
+            <Button asChild variant="outline">
+              <Link to="/about">
+                Read More <ArrowRight className="ml-1.5 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
           </Reveal>
         </Container>
       </section>
