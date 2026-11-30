@@ -24,13 +24,10 @@ export const techBadges = [
 ] as const;
 
 export const navLinks = [
-  { label: "About", to: "/about" },
-  { label: "Skills", to: "/skills" },
-  { label: "Projects", to: "/projects" },
-  { label: "Lab", to: "/lab" },
   { label: "Services", to: "/services" },
+  { label: "Projects", to: "/projects" },
+  { label: "About", to: "/about" },
   { label: "Blog", to: "/blog" },
-  { label: "Certifications", to: "/certifications" },
 ] as const;
 
 export const socials = [

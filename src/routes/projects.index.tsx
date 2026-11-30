@@ -9,6 +9,7 @@ import { Container, PageHeader, SectionHeading } from "@/components/site/section
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { projectsQuery } from "@/lib/cms";
 import { cn } from "@/lib/utils";
+import { ProjectsTabs } from "@/components/site/projects-tabs";
 
 export const Route = createFileRoute("/projects/")({
   head: () => ({
@@ -65,6 +66,7 @@ function Projects() {
         title="Builds, labs and automation experiments"
         description="Each project lists what it set out to do, how it was built and what came out of it — no invented clients or results."
       />
+      <ProjectsTabs />
 
       <section className="py-14 sm:py-20">
         <Container>

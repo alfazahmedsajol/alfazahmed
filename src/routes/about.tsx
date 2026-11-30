@@ -8,6 +8,8 @@ import { useQuery } from "@tanstack/react-query";
 import { aboutQuery } from "@/lib/cms";
 import { defaultAbout } from "@/data/about";
 import { AboutPhotoGrid } from "@/components/site/about-photos";
+import { CertificationsSection, SkillsSection } from "@/components/site/about-extras";
+import { certificationsQuery, skillsQuery } from "@/lib/cms";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -26,6 +28,11 @@ export const Route = createFileRoute("/about")({
     ],
     links: [{ rel: "canonical", href: "https://alfazahmedsajol.lovable.app/about" }],
   }),
+  loader: ({ context }) =>
+    Promise.all([
+      context.queryClient.ensureQueryData(skillsQuery),
+      context.queryClient.ensureQueryData(certificationsQuery),
+    ]),
   component: About,
 });
 
@@ -75,6 +82,9 @@ function About() {
           </Container>
         </section>
       ) : null}
+
+      <SkillsSection />
+      <CertificationsSection />
 
       <section className="border-b border-border bg-surface/30 py-16 sm:py-20">
         <Container>

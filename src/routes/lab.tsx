@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { labStatusLabel, type GearItem, type LabStatus, type TopologyNode, type LabContent } from "@/data/lab";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { labQuery, toImageUrl } from "@/lib/cms";
+import { ProjectsTabs } from "@/components/site/projects-tabs";
 import { LightboxImage } from "@/components/site/lightbox-image";
 import { cn } from "@/lib/utils";
 
@@ -132,6 +133,7 @@ function LabPage() {
   return (
     <>
       <PageHeader eyebrow="Lab" title={labIntro.title} description={labIntro.purpose} />
+      <ProjectsTabs />
       <Container className="py-6">
         <ul className="flex flex-wrap gap-2">
           {labIntro.principles.map((p) => <li key={p}><TagChip>{p}</TagChip></li>)}
