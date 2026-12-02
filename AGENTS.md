@@ -19,3 +19,5 @@
 - Settings tabs keep their panels mounted but hide inactive panels so switching sections preserves unsaved input and one-time API key displays.
 - Lab content is stored as JSON in site_settings key "lab" (public-readable, admin-editable at /admin/lab); src/data/lab.ts supplies typed defaults merged via mergeLab() so the page never renders empty.
 - About content (text, pillars, photos with homepage flag) is JSON in site_settings key "about" (public-readable, admin-editable at /admin/about); src/data/about.ts holds defaults merged via mergeAbout().
+
+- Keep global palette roles and typography aliases in `src/styles.css`, with web fonts loaded by the root head; derive dark-mode highlights from brand colors for readable contrast without per-page styling overrides.

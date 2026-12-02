@@ -9,3 +9,5 @@
 - [ ] Public pages read Site settings (hero/footer/social) — currently from site.ts
 - [ ] About/Resume experience & education from database
 - [ ] Owner account sign-up + signed-in admin test (needs user)
+
+- [x] Apply brand palette and typography across light/dark themes; desktop/mobile fonts, layout, theme switching and Services navigation verified.
