@@ -30,6 +30,8 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--accent);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -83,6 +85,8 @@
   --muted: var(--secondary);
   --muted-foreground: color-mix(in oklab, var(--brand-charcoal) 70%, var(--brand-navy));
   --accent: var(--brand-navy);
+  --success: oklch(0.55 0.14 155);
+  --warning: oklch(0.62 0.15 70);
   --accent-foreground: var(--brand-ice);
   --destructive: oklch(0.55 0.21 25);
   --destructive-foreground: oklch(0.99 0.005 240);
@@ -130,6 +134,8 @@
   --muted: var(--secondary);
   --muted-foreground: color-mix(in oklab, var(--brand-ice) 72%, var(--brand-charcoal));
   --accent: var(--brand-ice);
+  --success: oklch(0.78 0.15 155);
+  --warning: oklch(0.82 0.15 80);
   --accent-foreground: var(--brand-charcoal);
   --destructive: oklch(0.7 0.18 25);
   --destructive-foreground: var(--brand-charcoal);

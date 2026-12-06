@@ -97,19 +97,20 @@ function AdminPage() {
       </div>
       <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
         {(stats.data?.cards ?? []).map(([label, n]) => (
-          <div key={label} className="panel p-5">
-            <p className="text-sm text-muted-foreground">{label}</p>
-            <p className="mt-2 font-display text-3xl">{n}</p>
+          <div key={label} className={`panel relative overflow-hidden p-5 ${label === "Unread messages" && n > 0 ? "border-primary/60" : ""}`}>
+            <span className="absolute inset-x-0 top-0 h-1 bg-linear-to-r from-primary to-accent" aria-hidden />
+            <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">{label}</p>
+            <p className="mt-2 font-display text-3xl font-bold text-primary">{n}</p>
           </div>
         ))}
       </div>
       <h2 className="mt-10 font-display text-xl">Recent messages</h2>
       <div className="panel mt-4 divide-y divide-border">
         {stats.data?.msgs.length ? stats.data.msgs.map((m) => (
-          <div key={m.id} className="flex justify-between p-4 text-sm">
-            <span>{m.name} — {m.subject ?? "(no subject)"}</span>
+          <Link key={m.id} to="/admin/messages" className="flex justify-between gap-3 p-4 text-sm transition-colors hover:bg-primary/5">
+            <span className="min-w-0 truncate">{m.name} — {m.subject ?? "(no subject)"}</span>
             <span className="text-muted-foreground">{new Date(m.created_at).toLocaleDateString()}</span>
-          </div>
+          </Link>
         )) : <p className="p-4 text-sm text-muted-foreground">No messages yet.</p>}
       </div>
     </div>

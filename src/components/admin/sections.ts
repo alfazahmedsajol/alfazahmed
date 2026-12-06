@@ -30,7 +30,7 @@ export const sections: Record<string, CrudConfig> = {
     ],
   },
   projects: {
-    table: "projects", title: "Projects", singular: "Project", orderBy: "sort_order", publishKey: "status", featuredKey: "featured", slugFrom: "title",
+    table: "projects", title: "Projects", singular: "Project", publicPath: "/projects/", thumbKey: "cover_url", orderBy: "sort_order", publishKey: "status", featuredKey: "featured", slugFrom: "title",
     columns: ["title", "category_id", "project_status"],
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
@@ -67,7 +67,7 @@ export const sections: Record<string, CrudConfig> = {
     ],
   },
   blog: {
-    table: "blog_posts", title: "Blog posts", singular: "Post", orderBy: "created_at", sortable: true, publishKey: "status", featuredKey: "featured", slugFrom: "title",
+    table: "blog_posts", title: "Blog posts", singular: "Post", orderBy: "created_at", sortable: true, publicPath: "/blog/", thumbKey: "cover_url", publishKey: "status", featuredKey: "featured", slugFrom: "title",
     columns: ["title", "category_id", "published_at"],
     fields: [
       { key: "title", label: "Title", type: "text", required: true },
@@ -112,7 +112,7 @@ export const sections: Record<string, CrudConfig> = {
     ],
   },
   certifications: {
-    table: "certifications", title: "Certifications", singular: "Certification", orderBy: "sort_order", publishKey: "published", featuredKey: "featured",
+    table: "certifications", title: "Certifications", singular: "Certification", thumbKey: "image_url", orderBy: "sort_order", publishKey: "published", featuredKey: "featured",
     columns: ["name", "issuer", "status"],
     fields: [
       { key: "name", label: "Certification name", type: "text", required: true },

@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { ArrowDown, ArrowUp, Pencil, Plus, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, ExternalLink, ImageIcon, Inbox, Pencil, Plus, Star, Trash2 } from "lucide-react";
+import { toImageUrl } from "@/lib/cms";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -38,6 +39,8 @@ export type CrudConfig = {
   publishKey?: "published" | "status";
   featuredKey?: string;
   slugFrom?: string;
+  publicPath?: string; // e.g. "/blog/" — adds a "View on site" link using the row slug
+  thumbKey?: string; // image field shown as a thumbnail in the list
   sortable?: boolean; // has sort_order but list is ordered by another column; reorder in Featured view
 };
 
@@ -196,7 +199,7 @@ export function CrudPage({ config }: { config: CrudConfig }) {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-display text-2xl font-semibold">{config.title}</h1>
+        <div><h1 className="font-display text-2xl font-semibold">{config.title}</h1>{list.data && <p className="mt-1 text-sm text-muted-foreground">{list.data.length} total · {list.data.filter(isPub).length} live</p>}</div>
         <Button onClick={() => setEditing({})}><Plus className="mr-1 h-4 w-4" /> Add {config.singular.toLowerCase()}</Button>
       </div>
 
@@ -217,11 +220,18 @@ export function CrudPage({ config }: { config: CrudConfig }) {
       <div className="panel mt-4 overflow-x-auto">
         {list.isLoading ? <p className="p-6 text-sm text-muted-foreground">Loading…</p>
         : list.error ? <p className="p-6 text-sm text-destructive">Couldn't load: {(list.error as Error).message}</p>
-        : shown.length === 0 ? <p className="p-6 text-sm text-muted-foreground">Nothing here yet. Use "Add {config.singular.toLowerCase()}" to create one.</p>
+        : shown.length === 0 ? (
+          <div className="flex flex-col items-center gap-3 px-6 py-14 text-center">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary"><Inbox className="h-6 w-6" /></span>
+            <p className="text-sm text-muted-foreground">{search || filter !== "all" ? "No items match this filter." : `No ${config.title.toLowerCase()} yet.`}</p>
+            {!search && filter === "all" && <Button size="sm" onClick={() => setEditing({})}><Plus className="mr-1 h-4 w-4" /> Add your first {config.singular.toLowerCase()}</Button>}
+          </div>
+        )
         : (
           <table className="w-full text-sm">
             <thead className="border-b border-border text-left text-muted-foreground">
               <tr>
+                {config.thumbKey && <th className="w-14 p-3" aria-label="Image" />}
                 {config.columns.map((c) => <th key={c} className="p-3 font-medium">{config.fields.find((f) => f.key === c)?.label ?? c}</th>)}
                 {config.publishKey && <th className="p-3 font-medium">Published</th>}
                 {config.featuredKey && <th className="p-3 font-medium">Featured</th>}
@@ -230,15 +240,19 @@ export function CrudPage({ config }: { config: CrudConfig }) {
             </thead>
             <tbody className="divide-y divide-border">
               {shown.map((r) => (
-                <tr key={r.id}>
+                <tr key={r.id} className="transition-colors hover:bg-primary/5">
+                  {config.thumbKey && <td className="p-3">{r[config.thumbKey] ? <img src={toImageUrl(String(r[config.thumbKey])) ?? undefined} alt="" loading="lazy" className="h-10 w-10 rounded-md border border-border object-cover" /> : <span className="flex h-10 w-10 items-center justify-center rounded-md border border-dashed border-border text-muted-foreground"><ImageIcon className="h-4 w-4" /></span>}</td>}
                   {config.columns.map((c) => <td key={c} className="max-w-[10rem] truncate p-3 sm:max-w-xs">{cell(r, c)}</td>)}
-                  {config.publishKey && <td className="p-3"><Switch checked={isPub(r)} onCheckedChange={() => togglePub(r)} aria-label="Published" /></td>}
-                  {config.featuredKey && <td className="p-3"><Switch checked={!!r[config.featuredKey]} onCheckedChange={(v) => patch.mutate({ id: r.id, values: { [config.featuredKey!]: v } })} aria-label="Featured" /></td>}
+                  {config.publishKey && <td className="p-3"><div className="flex items-center gap-2"><Switch checked={isPub(r)} onCheckedChange={() => togglePub(r)} aria-label="Published" /><span className={`rounded-full px-2 py-0.5 text-xs font-medium ${isPub(r) ? "bg-success/15 text-success" : "bg-warning/15 text-warning"}`}>{isPub(r) ? "Live" : "Draft"}</span></div></td>}
+                  {config.featuredKey && <td className="p-3"><div className="flex items-center gap-2"><Switch checked={!!r[config.featuredKey]} onCheckedChange={(v) => patch.mutate({ id: r.id, values: { [config.featuredKey!]: v } })} aria-label="Featured" />{!!r[config.featuredKey] && <Star className="h-4 w-4 fill-warning text-warning" aria-hidden />}</div></td>}
                   <td className="whitespace-nowrap p-3 text-right">
                     {canReorder && (<>
                       <Button size="icon" variant="ghost" aria-label="Move up" onClick={() => move(r, -1)}><ArrowUp className="h-4 w-4" /></Button>
                       <Button size="icon" variant="ghost" aria-label="Move down" onClick={() => move(r, 1)}><ArrowDown className="h-4 w-4" /></Button>
                     </>)}
+                    {config.publicPath && isPub(r) && typeof r.slug === "string" && r.slug && (
+                      <Button asChild size="icon" variant="ghost" aria-label="View on site"><a href={`${config.publicPath}${r.slug}`} target="_blank" rel="noreferrer"><ExternalLink className="h-4 w-4" /></a></Button>
+                    )}
                     <Button size="icon" variant="ghost" aria-label="Edit" onClick={() => setEditing(r)}><Pencil className="h-4 w-4" /></Button>
                     <Button size="icon" variant="ghost" aria-label="Delete" onClick={() => setDeleting(r)}><Trash2 className="h-4 w-4 text-destructive" /></Button>
                   </td>

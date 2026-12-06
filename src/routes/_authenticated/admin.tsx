@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet, useNavigate } from "@tanstack/react-rout
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   LayoutDashboard, FileText, FolderTree, Briefcase, Layers, Zap, Tags, Wrench, Award,
-  Mail, BriefcaseBusiness, GraduationCap, Image, Settings, LogOut, Network, Menu, User, type LucideIcon,
+  Mail, BriefcaseBusiness, GraduationCap, Image, Settings, LogOut, ExternalLink, Network, Menu, User, type LucideIcon,
 } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -92,7 +92,10 @@ function AdminLayout() {
             </div>
           ))}
         </nav>
-        <div className="border-t border-border p-4">
+        <div className="space-y-1 border-t border-border p-4">
+          <a href="/" target="_blank" rel="noreferrer" className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm font-medium text-primary transition-colors hover:bg-primary/10">
+            <ExternalLink className="h-4 w-4" /> Visit website
+          </a>
           <button
             onClick={logout}
             className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
