@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Correct the approved SEO content finding: remove homepage admin-placeholder copy, offer CV requests when no file exists, verify About/Resume/Contact content and existing title-based blog cover descriptions; seven published articles and runtime checked.
 - [x] Organize Settings into mobile-friendly General, SEO & Social, Visitor Chat, and API & Automation tabs; signed-in navigation verified at desktop, tablet and phone sizes.
 - [x] Admin CRUD for all content, blog CMS, messages, contact form
 - [x] Projects in database; public Projects/Home/Resume read from it (case study, filters, pagination)

@@ -185,8 +185,10 @@ function CvButton() {
   const url = toImageUrl(data?.general?.["resume_url"]) ?? "";
   if (!url) {
     return (
-      <Button disabled title="CV not available yet">
-        <Download className="mr-2 h-4 w-4" aria-hidden="true" /> CV coming soon
+      <Button asChild>
+        <a href={`mailto:${site.email}?subject=Request%20for%20CV`}>
+          <Mail className="mr-2 h-4 w-4" aria-hidden="true" /> Request CV
+        </a>
       </Button>
     );
   }

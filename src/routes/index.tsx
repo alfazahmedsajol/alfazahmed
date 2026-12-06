@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ProjectCard, TagChip } from "@/components/site/cards";
 import { NetworkBackdrop } from "@/components/site/network-backdrop";
 import { Reveal } from "@/components/site/reveal";
-import { Container, DemoNotice, SectionHeading } from "@/components/site/section";
+import { Container, SectionHeading } from "@/components/site/section";
 import { useQuery } from "@tanstack/react-query";
 import { aboutQuery, projectsQuery, servicesQuery, settingsQuery, toImageUrl } from "@/lib/cms";
 import { useState } from "react";
@@ -145,9 +145,6 @@ function Home() {
               title="Featured lab and automation work"
               description="Documented builds from my own lab environment."
             />
-            <Reveal delay={80}>
-              <DemoNotice>Lab and study builds — managed from the admin panel</DemoNotice>
-            </Reveal>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {featuredProjects.map((p, i) => (

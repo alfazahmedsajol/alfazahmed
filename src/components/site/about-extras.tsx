@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { BadgeCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -9,7 +9,7 @@ import { Container, DemoNotice, SectionHeading } from "@/components/site/section
 import { certificationsQuery, skillsQuery } from "@/lib/cms";
 
 export function SkillsSection() {
-  const { data: skillCategories = [] } = useQuery(skillsQuery);
+  const { data: skillCategories } = useSuspenseQuery(skillsQuery);
   return (
       <section id="skills" className="scroll-mt-20 border-b border-border py-16 sm:py-20">
         <Container>
@@ -65,7 +65,7 @@ export function SkillsSection() {
 }
 
 export function CertificationsSection() {
-  const { data: certifications = [] } = useQuery(certificationsQuery);
+  const { data: certifications } = useSuspenseQuery(certificationsQuery);
   return (
       <section id="certifications" className="scroll-mt-20 border-b border-border py-16 sm:py-20">
         <Container>
