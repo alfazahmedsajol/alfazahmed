@@ -140,7 +140,7 @@ function PostDetail() {
                     </li>
                   ))}
                 </ul>
-                <Button asChild variant="outline" className="mt-6"><Link to="/contact">Ask me about this topic</Link></Button>
+                <Button asChild variant="outline" className="mt-6"><Link to="/contact">Ask us about this topic</Link></Button>
               </div>
             )}
           </div>

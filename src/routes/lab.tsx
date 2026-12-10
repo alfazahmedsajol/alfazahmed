@@ -195,7 +195,7 @@ function LabPage() {
 
       <section className="border-b border-border bg-surface/30 py-16 sm:py-20">
         <Container>
-          <SectionHeading eyebrow="Experiments" title="Active experiments & documented builds" description="What I'm testing right now." />
+          <SectionHeading eyebrow="Experiments" title="Active experiments & documented builds" description="What we're testing right now." />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {experiments.map((e, i) => (
               <Reveal key={e.title} delay={i * 60}>

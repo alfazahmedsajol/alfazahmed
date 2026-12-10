@@ -51,7 +51,7 @@ export const Route = createFileRoute("/api/public/chat")({
       GET: async () => {
         const c = await loadCfg();
         const enabled = !!c.enabled && !!c.webhook_url;
-        return Response.json({ enabled, title: c.title || "Chat with Alfaz", welcome: c.welcome || "Hi! How can I help you today?" },
+        return Response.json({ enabled, title: c.title || "Chat with Alfaz", welcome: c.welcome || "Hi! How can we help you today?" },
           { headers: { "Cache-Control": "no-store" } });
       },
       POST: async ({ request }) => {

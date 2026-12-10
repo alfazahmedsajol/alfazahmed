@@ -81,10 +81,10 @@ function Home() {
               </ul>
               <div className="mt-9 flex flex-wrap gap-3">
                 <Button asChild size="lg">
-                  <Link to="/services">Explore My Services</Link>
+                  <Link to="/services">Explore Our Services</Link>
                 </Button>
                 <Button asChild size="lg" variant="outline">
-                  <Link to="/contact">Contact Me</Link>
+                  <Link to="/contact">Book a Consultation</Link>
                 </Button>
               </div>
             </Reveal>
@@ -107,7 +107,7 @@ function Home() {
         <Container>
           <SectionHeading
             eyebrow="Services"
-            title="What I can build for you"
+            title="Solutions we deliver"
             description="Network design, configuration and automation for ISPs, offices and growing infrastructure."
           />
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -143,7 +143,7 @@ function Home() {
             <SectionHeading
               eyebrow="Projects"
               title="Featured lab and automation work"
-              description="Documented builds from my own lab environment."
+              description="Documented network and automation builds from our lab environment."
             />
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -173,7 +173,7 @@ function Home() {
               </span>
               <div>
                 <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary">Inside the Lab</p>
-                <h2 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">My ISP network & automation lab</h2>
+                <h2 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">Our ISP network & automation lab</h2>
                 <p className="mt-2 text-sm text-muted-foreground">Dual-IIG BGP topology, MikroTik & GNS3/CHR emulation, n8n automation and monitoring.</p>
                 <div className="mt-4 flex flex-wrap gap-2">{["RouterOS v7", "BGP / OSPF", "GNS3", "n8n"].map((t) => <TagChip key={t}>{t}</TagChip>)}</div>
               </div>
@@ -222,7 +222,7 @@ function Home() {
               Have a networking or automation project? Let&apos;s build it.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Tell me what your network needs to do, and I&apos;ll tell you how I&apos;d approach it.
+              Tell us what your network needs to do, and we&apos;ll show you how we&apos;d approach it.
             </p>
             <Button asChild size="lg" className="mt-8">
               <Link to="/contact">Get In Touch</Link>

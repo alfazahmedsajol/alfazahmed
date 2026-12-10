@@ -73,7 +73,7 @@ export const timeline = [
 ];
 
 export const resumeSummary =
-  "Network and infrastructure engineer focused on MikroTik, FTTH access networks, Linux servers and automation. I build labs, document them carefully, and automate the repetitive parts of network operations — increasingly with AI-assisted workflows.";
+  "Network and infrastructure engineer focused on MikroTik, FTTH access networks, Linux servers and automation. Builds labs, documents them carefully, and automates the repetitive parts of network operations — increasingly with AI-assisted workflows.";
 
 export const experience = [
   {

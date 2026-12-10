@@ -95,7 +95,7 @@ function Services() {
               Not sure which of these you need?
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Describe the problem — slow links, messy firewall rules, manual provisioning — and I&apos;ll
+              Describe the problem — slow links, messy firewall rules, manual provisioning — and we&apos;ll
               suggest the shortest path to a stable setup.
             </p>
             <Button asChild size="lg" className="mt-8">

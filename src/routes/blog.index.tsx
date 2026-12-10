@@ -73,7 +73,7 @@ function Blog() {
       <PageHeader
         eyebrow="Blog"
         title="Notes from the lab and the console"
-        description="Practical writing about network configuration, fiber access, Linux infrastructure and automation — the things I'd want to read while solving the same problem."
+        description="Practical writing about network configuration, fiber access, Linux infrastructure and automation — the things we'd want to read while solving the same problem."
       />
 
       {featuredPost && (

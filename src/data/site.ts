@@ -2,7 +2,7 @@ export const site = {
   brand: "AI-Powered Networking & Automation",
   byline: "by Alfaz Ahmed",
   owner: "Alfaz Ahmed",
-  role: "Network Engineer | Infrastructure Engineer | Network Automation Specialist | AI Automation Enthusiast",
+  role: "Network Engineer | Infrastructure Engineer | Network Automation Specialist | AI Automation",
   heroHeadline: "Building Smarter Networks. Automating Infrastructure.",
   heroSupport:
     "Networking, infrastructure, automation and AI-powered solutions built around modern technologies.",

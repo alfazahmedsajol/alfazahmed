@@ -18,7 +18,7 @@ export const Route = createFileRoute("/about")({
       {
         name: "description",
         content:
-          "How I work across networking, infrastructure and automation — my focus areas, technical interests, career vision and working philosophy.",
+          "How we work across networking, infrastructure and automation — our focus areas, technical interests, career vision and working philosophy.",
       },
       { property: "og:title", content: "About Alfaz Ahmed — Network & Automation Engineer" },
       {
@@ -90,7 +90,7 @@ function About() {
         <Container>
           <SectionHeading
             eyebrow="Timeline"
-            title="Where I am and where I'm heading"
+            title="Where we are and where we're heading"
             description="A simple view of current focus and the next steps in the plan."
           />
           <ol className="mt-12 relative border-l border-border pl-6 sm:pl-8">
@@ -127,7 +127,7 @@ function About() {
                 <Link to="/resume">View Resume</Link>
               </Button>
               <Button asChild variant="outline">
-                <Link to="/contact">Contact Me</Link>
+                <Link to="/contact">Contact Us</Link>
               </Button>
             </div>
           </Reveal>

@@ -78,10 +78,10 @@ function Contact() {
     });
     setSending(false);
     if (error) {
-      toast.error("Your message couldn't be sent. Please try again or email me directly.");
+      toast.error("Your message couldn't be sent. Please try again or email us directly.");
       return;
     }
-    toast.success("Thanks — your message was sent. I'll reply by email.");
+    toast.success("Thanks — your message was sent. We'll reply by email.");
     setValues({ name: "", email: "", subject: "", message: "" });
   };
 
@@ -97,7 +97,7 @@ function Contact() {
       <PageHeader
         eyebrow="Contact"
         title="Let's talk about your network"
-        description="Describe what you're building or what's breaking. I'll reply with how I'd approach it and what it would take."
+        description="Describe what you're building or what's breaking. We'll reply with how we'd approach it and what it would take."
       />
 
       <section className="py-14 sm:py-20">

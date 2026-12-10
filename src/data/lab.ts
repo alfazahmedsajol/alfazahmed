@@ -12,7 +12,7 @@ export const labStatusLabel: Record<LabStatus, string> = {
 };
 
 export const labIntro = {
-  title: "My ISP Network & Automation Lab Environment",
+  title: "Our ISP Network & Automation Lab Environment",
   purpose:
     "A space for production-style ISP testing — BGP, OSPF, PPPoE and MPLS — and for researching self-hosted automation workflows before they touch a real network.",
   principles: [

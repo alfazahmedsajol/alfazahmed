@@ -13,9 +13,9 @@ export function SkillsSection() {
   return (
       <section id="skills" className="scroll-mt-20 border-b border-border py-16 sm:py-20">
         <Container>
-          <SectionHeading eyebrow="Skills" title="What I can do today" description="Every skill is labeled with an honest, self-assessed level." />
+          <SectionHeading eyebrow="Skills" title="What we can do today" description="Every skill is labeled with an honest, self-assessed level." />
           <Reveal className="mt-10 flex flex-wrap items-center gap-4">
-            <DemoNotice>Levels are self-assessed and updated as I progress</DemoNotice>
+            <DemoNotice>Levels are self-assessed and updated as we progress</DemoNotice>
             <nav aria-label="Skill categories" className="flex flex-wrap gap-2">
               {skillCategories.map((c) => (
                 <a
@@ -69,7 +69,7 @@ export function CertificationsSection() {
   return (
       <section id="certifications" className="scroll-mt-20 border-b border-border py-16 sm:py-20">
         <Container>
-          <SectionHeading eyebrow="Certifications" title="What I'm studying, stated honestly" description="Each entry shows its real status: in progress, planned or self-study." />
+          <SectionHeading eyebrow="Certifications" title="What we're studying, stated honestly" description="Each entry shows its real status: in progress, planned or self-study." />
           <Reveal className="mt-10">
             <DemoNotice>Statuses update as exams are completed</DemoNotice>
           </Reveal>
