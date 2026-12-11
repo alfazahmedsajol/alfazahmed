@@ -156,8 +156,8 @@ function Home() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
               eyebrow="Projects"
-              title="Featured lab and automation work"
-              description="Documented network and automation builds from our lab environment."
+              title="Featured network and automation work"
+              description="Documented network architectures, deployments, and automation workflows."
             />
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
