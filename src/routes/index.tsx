@@ -1,5 +1,17 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Award, Brain, Cable, FlaskConical, Cpu, Network, Router, Server, User, Workflow } from "lucide-react";
+import {
+  ArrowRight,
+  Award,
+  Brain,
+  Cable,
+  FlaskConical,
+  Cpu,
+  Network,
+  Router,
+  Server,
+  User,
+  Workflow,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ProjectCard, TagChip } from "@/components/site/cards";
@@ -20,13 +32,12 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Building smarter networks and automating infrastructure. Networking, MikroTik, FTTH, Linux and AI automation work by Alfaz Ahmed.",
+          "Building smarter networks and automating infrastructure. Networking, MikroTik, FTTH, AI automation work by Alfaz Ahmed.",
       },
       { property: "og:title", content: "Alfaz Ahmed — AI-Powered Networking & Automation" },
       {
         property: "og:description",
-        content:
-          "Networking, infrastructure, automation and AI-powered solutions built around modern technologies.",
+        content: "Networking, infrastructure, automation and AI-powered solutions built around modern technologies.",
       },
     ],
     links: [{ rel: "canonical", href: "https://alfazahmedsajol.lovable.app/" }],
@@ -42,7 +53,14 @@ function Home() {
   const featuredProjects = (proj?.projects ?? []).filter((p) => p.featured).slice(0, 3);
   const { data: allServices } = useQuery(servicesQuery);
   const homeServices = (allServices ?? []).slice(0, 4);
-  const serviceIcons: Record<string, typeof Router> = { router: Router, network: Network, fiber: Cable, server: Server, workflow: Workflow, brain: Brain };
+  const serviceIcons: Record<string, typeof Router> = {
+    router: Router,
+    network: Network,
+    fiber: Cable,
+    server: Server,
+    workflow: Workflow,
+    brain: Brain,
+  };
   return (
     <>
       {/* Hero */}
@@ -58,12 +76,8 @@ function Home() {
                 </span>
                 Available for networking &amp; automation work
               </p>
-              <p className="font-mono text-xs uppercase tracking-[0.22em] text-primary">
-                {site.brand}
-              </p>
-              <p className="mt-2 font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">
-                {site.byline}
-              </p>
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-primary">{site.brand}</p>
+              <p className="mt-2 font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">{site.byline}</p>
               <h1 className="mt-6 text-4xl text-foreground sm:text-5xl lg:text-6xl">
                 Building Smarter Networks.
                 <br />
@@ -167,17 +181,36 @@ function Home() {
       <section className="border-b border-border py-16 sm:py-20">
         <Container>
           <Reveal>
-            <Link to="/lab" className="panel panel-hover group grid gap-6 p-6 sm:p-10 md:grid-cols-[auto_1fr_auto] md:items-center">
+            <Link
+              to="/lab"
+              className="panel panel-hover group grid gap-6 p-6 sm:p-10 md:grid-cols-[auto_1fr_auto] md:items-center"
+            >
               <span className="flex h-14 w-14 items-center justify-center rounded-xl border border-primary/40 bg-primary/10 text-primary shadow-[0_0_24px_-6px_var(--color-primary)]">
                 <FlaskConical className="h-7 w-7" aria-hidden="true" />
               </span>
               <div>
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary">Inside the Lab</p>
-                <h2 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">Our ISP network & automation lab</h2>
-                <p className="mt-2 text-sm text-muted-foreground">Dual-IIG BGP topology, MikroTik & GNS3/CHR emulation, n8n automation and monitoring.</p>
-                <div className="mt-4 flex flex-wrap gap-2">{["RouterOS v7", "BGP / OSPF", "GNS3", "n8n"].map((t) => <TagChip key={t}>{t}</TagChip>)}</div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+                  Inside the Lab
+                </p>
+                <h2 className="mt-2 text-2xl font-semibold text-foreground sm:text-3xl">
+                  Our ISP network & automation lab
+                </h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Dual-IIG BGP topology, MikroTik & GNS3/CHR emulation, n8n automation and monitoring.
+                </p>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {["RouterOS v7", "BGP / OSPF", "GNS3", "n8n"].map((t) => (
+                    <TagChip key={t}>{t}</TagChip>
+                  ))}
+                </div>
               </div>
-              <span className="inline-flex items-center text-sm font-medium text-primary">Explore the lab <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" /></span>
+              <span className="inline-flex items-center text-sm font-medium text-primary">
+                Explore the lab{" "}
+                <ArrowRight
+                  className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
+              </span>
             </Link>
           </Reveal>
         </Container>
@@ -186,21 +219,23 @@ function Home() {
       {/* About preview */}
       <section className="border-b border-border py-16 sm:py-20">
         <Container>
-          {homePhotos.length ? <div className="mb-10"><AboutPhotoGrid photos={homePhotos} /></div> : null}
+          {homePhotos.length ? (
+            <div className="mb-10">
+              <AboutPhotoGrid photos={homePhotos} />
+            </div>
+          ) : null}
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
-            <SectionHeading
-              eyebrow="About"
-              title={about.homeTitle}
-              description={about.homeDescription}
-            />
+            <SectionHeading eyebrow="About" title={about.homeTitle} description={about.homeDescription} />
             <Reveal delay={100} className="grid gap-4 sm:grid-cols-2">
-              {about.pillars.map((p) => ({ ...p, icon: pillarIcons[p.icon] ?? Network })).map((item) => (
-                <div key={item.title} className="panel p-5">
-                  <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
-                  <h3 className="mt-3 text-sm font-semibold text-foreground">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
-                </div>
-              ))}
+              {about.pillars
+                .map((p) => ({ ...p, icon: pillarIcons[p.icon] ?? Network }))
+                .map((item) => (
+                  <div key={item.title} className="panel p-5">
+                    <item.icon className="h-5 w-5 text-primary" aria-hidden="true" />
+                    <h3 className="mt-3 text-sm font-semibold text-foreground">{item.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                  </div>
+                ))}
             </Reveal>
           </div>
           <Reveal className="mt-10">
